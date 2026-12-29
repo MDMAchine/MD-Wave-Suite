@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backups
+*.bak
+*.rar
+*.zip
+*.7z
+
+# Trade-secret / internal safeguards
+*.pyc
+_archive/
+*_INTERNAL*
+*_Internal_Reference.md
+*_REPO_INVENTORY.md
+nag_core.py
+scan_repo.py
+baks/
+testing/
