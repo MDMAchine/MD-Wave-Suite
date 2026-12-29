@@ -88,13 +88,8 @@ All tests at v1.1 defaults unless noted, using Omni_Cracktro_WarezScene_V1 adapt
 
 | Solver | Steps | Result |
 |---|---|---|
-| MD Standing Wave v1.2 | 20 | Natural outro. Recommended pairing. |
-| MD Standing Wave v1.2 | 24 | More intense outro. Top contender. |
-| MD Standing Wave v1.2 | 32 | Full cavity mode. Unique character. |
 | OmniRelational V4 | 16 | Clean, nice. Best non-paid option. |
 | OmniRelational V4 | 32 | Even cleaner. Higher steps benefit this solver. |
-| Omni Core V2 | 16 | Excellent. Top tier. |
-| PingPong Internal | 16 | Complex, good. Ohhs and ahhs can become a hum. |
 | PingPong Simple | 16 | Different output, clean drums, good buildup. |
 | Confluence V5 | 32 | Promising but warbles. Needs 50+ steps. |
 | Dual-Time V3 | 16 | Good, slight hum. |

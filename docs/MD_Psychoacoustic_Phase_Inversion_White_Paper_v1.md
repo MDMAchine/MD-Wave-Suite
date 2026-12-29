@@ -385,8 +385,6 @@ tests compared against the same solver with a Karras or linear schedule.
 |---|---|---|
 | OmniRelational V4 | 16 | Cleaner, nicer. Best non-paid improvement. |
 | OmniRelational V4 | 32 | Even cleaner. Higher steps benefit more. |
-| Omni Core V2 | 16 | Excellent. Top tier. |
-| PingPong Internal | 16 | More complex. Occasional hum at density edges. |
 | PingPong Simple | 16 | Different output character, clean drums. |
 | Confluence V5 | 32 | Promising, needs 50+ steps to stabilize. |
 | Dual-Time V3 | 16 | Good, slight hum. |
@@ -398,7 +396,7 @@ tests compared against the same solver with a Karras or linear schedule.
 
 Key finding: **every solver tested produced improved output** with the psychoacoustic
 schedule. The improvement was largest for solvers that benefit from precise step
-placement (OmniRelational, Omni Core) and smallest for solvers with internal refinement
+placement (OmniRelational, Euler) and smallest for solvers with refinement
 mechanisms that partially compensate for poor scheduling (Trajectory Anchor, Vortex).
 
 ### 5.3 Guider Impact

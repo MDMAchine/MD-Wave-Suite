@@ -14,8 +14,6 @@ import torch
 import torch.nn.functional as F
 import math
 
-import comfy.samplers
-
 
 class MD_Phase_Inversion_Guider:
     """
@@ -87,8 +85,9 @@ class MD_Phase_Inversion_Guider:
             # Reshape for avg_pool1d: [1, 1, N]
             orig_shape = uncond.shape
             flat = uncond.reshape(1, 1, -1)
-            pad = window // 2
-            padded = F.pad(flat, (pad, pad), mode="reflect")
+            pad_left = (window - 1) // 2
+            pad_right = window - 1 - pad_left
+            padded = F.pad(flat, (pad_left, pad_right), mode="reflect")
             uncond_smooth = F.avg_pool1d(padded, kernel_size=window, stride=1)
             uncond_smooth = uncond_smooth.reshape(orig_shape)
 

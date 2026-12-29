@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-md-wave-suite"
-description = "MD Wave Suite: Standing Wave solver, Psychoacoustic scheduler, Phase Inversion guider for flow-matching audio diffusion. Acoustic signal processing applied to latent space."
+description = "MD Wave Suite: Psychoacoustic scheduler and Phase Inversion guider for flow-matching audio diffusion. Acoustic signal processing applied to latent space."
 version = "1.3.0"
 license = "GPL-3.0-or-later"
 readme = "README.md"

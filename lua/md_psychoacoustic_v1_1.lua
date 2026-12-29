@@ -49,7 +49,7 @@
 --   Both modes can be blended via the fibonacci_blend parameter.
 --
 -- v1.1 CHANGELOG:
---   + Defaults updated from ear testing with MD Standing Wave solver:
+--   + Defaults updated from ear testing across flow-matching solvers:
 --     transition_width 0.25->0.35 (wider dense zone, less harsh starts),
 --     density_contrast 2.0->1.5 (gentler clustering),
 --     tail_rush 0.3->0.15 (more steps for tail, cleaner endings).

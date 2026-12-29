@@ -60,8 +60,8 @@
 --     parity when disabled.
 -- v1.1 CHANGELOG:
 --   + cancellation_strength default 0.5->0.4 from ear testing. Original
---     default stripped too much smooth content when stacked with the
---     standing wave solver's resonance boosting.
+--     default stripped too much smooth content when stacked with
+--     high-resonance solvers.
 --
 -- POST_STEP LAYER:
 --   Optional post_step applies residual smoothness detection on the latent

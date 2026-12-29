@@ -1,0 +1,244 @@
+<svg width="100%" viewBox="0 0 690 350" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>MD Wave Suite - Psychoacoustic Scheduler and Phase Inversion Guider - MDMAchine Audio</title>
+<desc>Animated header for MD Wave Suite featuring a Bark-band psychoacoustic density curve, phase-inversion counter-wave cancellation, and neon scanline sweep.</desc>
+
+<defs>
+  <!-- Glow Filters -->
+  <filter id="f-glow" x="-40%" y="-200%" width="180%" height="500%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-line" x="-20%" y="-150%" width="140%" height="400%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-title" x="-8%" y="-50%" width="116%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+    <feColorMatrix in="b" type="matrix"
+      values="0 0 0 0 0
+              0 0.60 0.95 0 0
+              0 0 0 0 0
+              0 0 0 0.85 0" result="tinted"/>
+    <feMerge><feMergeNode in="tinted"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-scan" x="-200%" y="0" width="500%" height="100%">
+    <feGaussianBlur stdDeviation="2.5 0"/>
+  </filter>
+
+  <!-- Gradients -->
+  <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0c1220"/>
+    <stop offset="100%" stop-color="#070b12"/>
+  </linearGradient>
+
+  <linearGradient id="g-zone-bark" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#00d8ff" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#00d8ff" stop-opacity="0.02"/>
+  </linearGradient>
+
+  <linearGradient id="g-zone-phase" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#4b8fe8" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#00f5a0" stop-opacity="0.04"/>
+  </linearGradient>
+
+  <linearGradient id="g-bark" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#00d8ff"/>
+    <stop offset="55%" stop-color="#00b8f0"/>
+    <stop offset="100%" stop-color="#4b8fe8"/>
+  </linearGradient>
+
+  <linearGradient id="g-anti" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff4d8d"/>
+    <stop offset="100%" stop-color="#ff7a59"/>
+  </linearGradient>
+
+  <linearGradient id="g-cancel" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#00f5a0"/>
+    <stop offset="100%" stop-color="#00d8ff"/>
+  </linearGradient>
+
+  <linearGradient id="g-scan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#00d8ff" stop-opacity="0.0"/>
+    <stop offset="25%" stop-color="#00d8ff" stop-opacity="0.55"/>
+    <stop offset="75%" stop-color="#00d8ff" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#00d8ff" stop-opacity="0.0"/>
+  </linearGradient>
+
+  <!-- Motion Paths for Particles -->
+  <path id="p-bark-track"
+        d="M 48,214 C 95,208 122,190 156,144 C 186,102 214,82 246,96 C 276,109 294,162 326,184"/>
+  <path id="p-cancel-track"
+        d="M 366,154 C 414,148 456,158 504,154 C 552,150 598,155 642,154"/>
+</defs>
+
+<!-- Background -->
+<rect width="690" height="350" fill="url(#g-bg)"/>
+
+<!-- Subtle Engineering Gridlines -->
+<g stroke="#1a2b3a" stroke-width="0.6" opacity="0.72">
+  <line x1="48" y1="74" x2="642" y2="74"/>
+  <line x1="48" y1="114" x2="642" y2="114"/>
+  <line x1="48" y1="154" x2="642" y2="154"/>
+  <line x1="48" y1="194" x2="642" y2="194"/>
+  <line x1="118" y1="68" x2="118" y2="232"/>
+  <line x1="188" y1="68" x2="188" y2="232"/>
+  <line x1="258" y1="68" x2="258" y2="232"/>
+  <line x1="346" y1="68" x2="346" y2="232" stroke="#29435c" stroke-dasharray="3,4"/>
+  <line x1="436" y1="68" x2="436" y2="232"/>
+  <line x1="526" y1="68" x2="526" y2="232"/>
+  <line x1="616" y1="68" x2="616" y2="232"/>
+</g>
+
+<!-- Panel Zones -->
+<rect x="48" y="68" width="286" height="164" rx="4" fill="url(#g-zone-bark)"/>
+<rect x="358" y="68" width="284" height="164" rx="4" fill="url(#g-zone-phase)"/>
+
+<!-- Panel Axes -->
+<g stroke="#294055" stroke-width="1">
+  <line x1="48" y1="68" x2="48" y2="232"/>
+  <line x1="48" y1="232" x2="334" y2="232"/>
+  <line x1="358" y1="68" x2="358" y2="232"/>
+  <line x1="358" y1="232" x2="642" y2="232"/>
+</g>
+
+<!-- LEFT PANEL: Bark-Band Psychoacoustic Density Curve -->
+<g>
+  <!-- Soft glow under curve -->
+  <path d="M 48,214 C 95,208 122,190 156,144 C 186,102 214,82 246,96 C 276,109 294,162 326,184"
+        fill="none" stroke="#00d8ff" stroke-width="8" stroke-linecap="round"
+        opacity="0.22" filter="url(#f-glow)">
+    <animate attributeName="opacity" values="0.14;0.30;0.14" dur="3.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Main Bark-band curve -->
+  <path d="M 48,214 C 95,208 122,190 156,144 C 186,102 214,82 246,96 C 276,109 294,162 326,184"
+        fill="none" stroke="url(#g-bark)" stroke-width="2.4" stroke-linecap="round"
+        stroke-dasharray="420" stroke-dashoffset="420" filter="url(#f-line)">
+    <animate attributeName="stroke-dashoffset" from="420" to="0" dur="1.4s" fill="freeze"/>
+  </path>
+
+  <!-- Harmonic octave secondary peak -->
+  <path d="M 48,220 C 120,218 220,206 258,170 C 282,146 302,158 326,196"
+        fill="none" stroke="#4b8fe8" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.7">
+    <animate attributeName="opacity" values="0.4;0.85;0.4" dur="4.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Clustered sigma step ticks along Bark peak -->
+  <g stroke="#00d8ff" stroke-width="1.2" opacity="0.75">
+    <line x1="88" y1="227" x2="88" y2="232"/>
+    <line x1="138" y1="226" x2="138" y2="232"/>
+    <line x1="168" y1="225" x2="168" y2="232"/>
+    <line x1="186" y1="224" x2="186" y2="232"/>
+    <line x1="201" y1="223" x2="201" y2="232"/>
+    <line x1="214" y1="223" x2="214" y2="232"/>
+    <line x1="227" y1="224" x2="227" y2="232"/>
+    <line x1="242" y1="225" x2="242" y2="232"/>
+    <line x1="264" y1="226" x2="264" y2="232"/>
+    <line x1="298" y1="227" x2="298" y2="232"/>
+  </g>
+
+  <!-- Glowing particle riding Bark-band curve -->
+  <circle r="3.4" fill="#e6fbff" filter="url(#f-glow)">
+    <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#p-bark-track"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Panel label -->
+  <rect x="56" y="74" width="166" height="28" rx="3" fill="#070b12" fill-opacity="0.82"/>
+  <text x="63" y="86" font-family="monospace" font-size="10" font-weight="700" fill="#00d8ff">PSYCHOACOUSTIC v1.2</text>
+  <text x="63" y="97" font-family="monospace" font-size="8.5" fill="#6b8ea6">Bark-band sigma clustering</text>
+</g>
+
+<!-- RIGHT PANEL: Phase-Inversion Counter-Wave Cancellation -->
+<g>
+  <!-- Uncond smooth wave (+phase) -->
+  <path d="M 366,154 Q 400,96 435,154 T 504,154 T 573,154 T 642,154"
+        fill="none" stroke="#4b8fe8" stroke-width="1.8" opacity="0.72" filter="url(#f-line)">
+    <animate attributeName="opacity" values="0.55;0.85;0.55" dur="3.0s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Anti-phase counter-wave (-phase, 180 deg inverted) -->
+  <path d="M 366,154 Q 400,212 435,154 T 504,154 T 573,154 T 642,154"
+        fill="none" stroke="url(#g-anti)" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.78" filter="url(#f-line)">
+    <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="2.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Cancelled residual glow (destructive interference) -->
+  <path d="M 366,154 C 414,148 456,158 504,154 C 552,150 598,155 642,154"
+        fill="none" stroke="#00f5a0" stroke-width="7" stroke-linecap="round"
+        opacity="0.22" filter="url(#f-glow)">
+    <animate attributeName="opacity" values="0.14;0.34;0.14" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Cancelled residual crisp line -->
+  <path d="M 366,154 C 414,148 456,158 504,154 C 552,150 598,155 642,154"
+        fill="none" stroke="url(#g-cancel)" stroke-width="2.4" stroke-linecap="round"
+        stroke-dasharray="320" stroke-dashoffset="320" filter="url(#f-line)">
+    <animate attributeName="stroke-dashoffset" from="320" to="0" dur="1.5s" fill="freeze"/>
+  </path>
+
+  <!-- Glowing cancellation particle -->
+  <circle r="3.2" fill="#b8ffea" filter="url(#f-glow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite">
+      <mpath href="#p-cancel-track"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Panel label -->
+  <rect x="366" y="74" width="166" height="28" rx="3" fill="#070b12" fill-opacity="0.82"/>
+  <text x="373" y="86" font-family="monospace" font-size="10" font-weight="700" fill="#00f5a0">PHASE INVERSION v1.2</text>
+  <text x="373" y="97" font-family="monospace" font-size="8.5" fill="#6b8ea6">anti-phase smoothness cancel</text>
+</g>
+
+<!-- Horizontal Scanline Sweep Beam -->
+<rect x="-12" y="0" width="7" height="350" fill="url(#g-scan)" filter="url(#f-scan)" opacity="0.75">
+  <animateTransform attributeName="transform" type="translate"
+                    from="0 0" to="714 0" dur="4.8s" repeatCount="indefinite"/>
+</rect>
+
+<!-- Axis Labels -->
+<g font-family="monospace" font-size="9" fill="#4f6d82" text-anchor="middle">
+  <text x="64" y="246">sigma=1.0</text>
+  <text x="192" y="246">center=0.45</text>
+  <text x="320" y="246">sigma=0.0</text>
+  <text x="415" y="246">+uncond_smooth</text>
+  <text x="510" y="246">-anti_phase</text>
+  <text x="602" y="246">= clean</text>
+</g>
+
+<!-- Header Title -->
+<text x="345" y="34" text-anchor="middle" font-family="monospace" font-size="34"
+      font-weight="700" fill="#e2f0fa" letter-spacing="2" filter="url(#f-title)">MD WAVE SUITE</text>
+<text x="345" y="52" text-anchor="middle" font-family="monospace" font-size="10.5"
+      fill="#5ca2e6" letter-spacing="0.5">
+  Psychoacoustic Scheduler v1.2 - Phase Inversion Guider v1.2 - MDMAchine Audio
+</text>
+
+<!-- Footer Badges -->
+<line x1="48" y1="268" x2="642" y2="268" stroke="#1a2b3a" stroke-width="1"/>
+
+<g font-family="monospace" font-size="9" fill="#7aa0b8" text-anchor="middle">
+  <rect x="48" y="279" width="96" height="19" rx="3" fill="#0d1826"/>
+  <text x="96" y="292">Lua / HOT-Step</text>
+
+  <rect x="154" y="279" width="96" height="19" rx="3" fill="#0d1826"/>
+  <text x="202" y="292">C++20 Header</text>
+
+  <rect x="260" y="279" width="106" height="19" rx="3" fill="#0d1826"/>
+  <text x="313" y="292">ComfyUI Nodes</text>
+
+  <rect x="376" y="279" width="104" height="19" rx="3" fill="#0d1826"/>
+  <text x="428" y="292">ACE-Step / DiT</text>
+
+  <rect x="490" y="279" width="54" height="19" rx="3" fill="#0d1826"/>
+  <text x="517" y="292">GPL v3</text>
+
+  <rect x="554" y="279" width="88" height="19" rx="3" fill="#0d1826"/>
+  <text x="598" y="292">MDMAchine</text>
+</g>
+
+<text x="345" y="324" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#466378">
+  acoustic signal processing for flow-matching audio diffusion - mdmachine.audio
+</text>
+</svg>

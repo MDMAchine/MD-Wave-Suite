@@ -39,7 +39,7 @@ Anti-phase gain on the generic smooth component extracted from uncond.
 - **0.0:** Off. Standard CFG or APG only. No phase inversion effect.
 - **0.2-0.3:** Subtle. Light smoothness removal without changing the character much.
 - **0.4:** Recommended. Balanced cancellation. Removes AI smoothness without stripping warmth.
-- **0.5:** Original default. Works well standalone but can over-brighten when stacked with resonance-boosting solvers like Standing Wave.
+- **0.5:** Original default. Works well standalone but can over-brighten when stacked with high-resonance solvers.
 - **0.7-1.0:** Strong. Aggressive smoothness removal. Can sound harsh or thin.
 - **1.0+:** Experimental. Risk of artifacts.
 

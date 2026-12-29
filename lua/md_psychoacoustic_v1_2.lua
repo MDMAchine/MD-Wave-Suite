@@ -52,7 +52,7 @@
 --   + Added Harmonic Density: Injects secondary, proportional density peaks 
 --     at octaves of the transition center to support high-frequency detail formation.
 -- v1.1 CHANGELOG:
---   + Defaults updated from ear testing with MD Standing Wave solver:
+--   + Defaults updated from ear testing across flow-matching solvers:
 --     transition_width 0.25->0.35 (wider dense zone, less harsh starts),
 --     density_contrast 2.0->1.5 (gentler clustering),
 --     tail_rush 0.3->0.15 (more steps for tail, cleaner endings).
